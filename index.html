@@ -6,10 +6,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Пасьянс">
+<meta name="apple-mobile-web-app-title" content="Косынка">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0e5a3c">
 <title>Пасьянс Косынка</title>
-<meta name="claude:search" content="Карточная игра пасьянс «Косынка» (Klondike) для iPhone и браузера. Перетаскивайте или нажимайте карты, чтобы собрать масти в дома от туза до короля. Зелёное сукно, отмена ходов, подсказки, автосбор, сдача по 1 или 3 карты, статистика побед и выбор цвета стола и рубашки. После победы карты прыгают и превращаются в бабочек, а игрока поздравляют по имени.">
+<meta name="claude:search" content="Карточная игра пасьянс «Косынка» (Klondike) для iPhone и браузера. Перетаскивайте или нажимайте карты, чтобы собрать масти в дома от туза до короля. Зелёное сукно, отмена ходов, подсказки, автосбор, сдача по 1 или 3 карты, статистика побед, выбор цвета стола и рубашки, классическая колода или свои карты по ссылке из интернета. После победы карты прыгают и превращаются в бабочек, а игрока поздравляют по имени.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -30,7 +33,7 @@ header{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:8
 .st4 div{font-size:13px;opacity:.8;text-align:center}
 
 .st4 b{display:block;font:600 18px/1.25 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);opacity:1}
-#board{flex:1;position:relative;width:100%;max-width:760px;margin:0 auto;touch-action:none;overflow:hidden}
+#board{flex:1;position:relative;width:100%;max-width:760px;margin:0 auto;touch-action:none;overflow:hidden;isolation:isolate;z-index:0}
 nav{display:flex;justify-content:center;gap:clamp(24px,10vw,56px);padding:8px 16px calc(env(safe-area-inset-bottom,0px) + 10px)}
 .rb{background:none;border:0;color:var(--ink);font:500 13px/1 Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;padding:0}
 .rb span{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 4px 10px rgba(0,0,0,.18);transition:transform .12s}
@@ -47,6 +50,20 @@ nav{display:flex;justify-content:center;gap:clamp(24px,10vw,56px);padding:8px 16
 .face{display:none;background:linear-gradient(#fff,#f6f2e8);border:1px solid rgba(0,0,0,.18);color:var(--blk);overflow:hidden}
 .card.red .face{color:var(--red)}
 .card.up .face{display:block}.card.up .back{display:none}
+.ci{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;-webkit-user-drag:none;user-select:none}
+.ix{position:absolute;left:0;top:0;background:#fff;padding:3% 6% 4% 7%;border-bottom-right-radius:calc(var(--cw)*.12);font:600 calc(var(--cw)*.3)/1 Inter,system-ui,sans-serif;letter-spacing:-.05em;white-space:nowrap;box-shadow:1px 1px 2px rgba(0,0,0,.12)}
+.ix i{font-style:normal;font-weight:500;margin-left:1px}
+html.bimg .back{background:var(--backimg) center/cover no-repeat,var(--backc)}
+.prev{display:flex;gap:8px;margin:10px 0 4px;min-height:70px;align-items:center}
+.prev img{width:50px;height:70px;border-radius:5px;box-shadow:0 1px 4px rgba(0,0,0,.25);background:#fff;object-fit:fill}
+.prev span{font-size:14px;color:#a33}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid #d6cfbf;background:#fff;font:500 14px Inter,system-ui,sans-serif;color:var(--blk);cursor:pointer}
+.seg.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hide{display:none!important}
+.filebtn{position:relative;overflow:hidden;display:grid;place-items:center}
+.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
 .back{border:calc(var(--cw)*.06) solid var(--paper);background:repeating-linear-gradient(45deg,rgba(255,255,255,.18) 0 1.5px,transparent 1.5px 6px),repeating-linear-gradient(-45deg,rgba(255,255,255,.18) 0 1.5px,transparent 1.5px 6px),var(--backc)}
 .tl{position:absolute;left:8%;top:3%;font:600 calc(var(--cw)*.36)/1 Inter,system-ui,sans-serif;letter-spacing:-.06em;white-space:nowrap}
 .tl i,.tr{font-style:normal;font-family:Inter,system-ui,sans-serif;font-weight:500}
@@ -58,7 +75,7 @@ nav{display:flex;justify-content:center;gap:clamp(24px,10vw,56px);padding:8px 16
 .card.hint,.slot.hint{outline:3px solid var(--hint);outline-offset:-1px}
 .card.no{animation:no .28s}
 @keyframes no{25%{translate:-5px 0}75%{translate:5px 0}}
-#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);transform:translateX(-50%);background:rgba(0,0,0,.78);color:#fff;padding:10px 16px;border-radius:12px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60;white-space:nowrap}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);transform:translateX(-50%);background:rgba(0,0,0,.78);color:#fff;padding:10px 16px;border-radius:12px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60;width:max-content;max-width:calc(100% - 32px);text-align:center}
 #toast.on{opacity:1}
 #fx,#fx2{position:fixed;inset:0;z-index:40;display:none;pointer-events:none}
 #fx{transition:opacity .9s}#fx2{z-index:41;pointer-events:auto}
@@ -162,8 +179,20 @@ nav{display:flex;justify-content:center;gap:clamp(24px,10vw,56px);padding:8px 16
   <div class="seg" id="sDraw"><button data-v="1">По 1 карте</button><button data-v="3">По 3 карты</button></div>
   <h3>Цвет стола</h3>
   <div class="sw" id="sFelt"></div>
+  <h3>Колода</h3>
+  <div class="seg three" id="sDeck"><button data-v="draw">Рисованная</button><button data-v="classic">Классика</button><button data-v="url">По ссылке</button></div>
+  <div id="sUrlBox" class="hide">
+    <p class="note">Вставьте ссылку на картинки карт. Вместо значения и масти пишите метки: <b>{r}</b> — A, 2…10, J, Q, K; <b>{r0}</b> — то же, но 10 = 0; <b>{rank}</b> — ace, 2…10, jack, queen, king; <b>{n}</b> — 1…13; <b>{s}</b> — S, H, D, C; <b>{s1}</b> — s, h, d, c; <b>{suit}</b> — spades, hearts, diamonds, clubs.</p>
+    <div class="chips"><button class="chip" data-u="https://deckofcardsapi.com/static/img/{r0}{s}.png">Deck of Cards</button><button class="chip" data-u="https://raw.githubusercontent.com/hayeah/playing-cards-assets/master/png/{rank}_of_{suit}.png">Vector Cards</button></div>
+    <div class="row2"><input class="txt" id="sUrl" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://…/{r}{s}.png"><button class="btn pri" id="sUrlGo" style="padding:0 16px">Применить</button></div>
+  </div>
+  <div class="prev" id="sPrev"></div>
+  <label class="row" for="sIdx">Крупные значки в углу карт-картинок<input type="checkbox" class="tog" id="sIdx"></label>
   <h3>Рубашка</h3>
   <div class="sw" id="sBack"></div>
+  <p class="note" style="margin-top:12px">Или своя картинка: фото с телефона или ссылка.</p>
+  <div class="row2"><input class="txt" id="sBackUrl" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://…/back.jpg"><button class="btn" id="sBackGo" style="padding:0 16px">Поставить</button></div>
+  <div class="btns" style="grid-template-columns:1fr 1fr"><span class="btn filebtn">Выбрать фото<input type="file" id="sBackFile" accept="image/*"></span><button class="btn" id="sBackClr">Убрать</button></div>
   <h3>Игра</h3>
   <label class="row" for="sAuto">Сами уходят в дом очевидные карты<input type="checkbox" class="tog" id="sAuto"></label>
   <h3>Статистика</h3>
@@ -186,7 +215,7 @@ const suit=id=>Math.floor(id/13), rank=id=>id%13+1, red=id=>suit(id)===1||suit(i
 const FELTS={green:['#2f8f43','#0e4a22'],blue:['#2c72ad','#0d3259'],wine:['#932f45','#3d0f1a'],slate:['#4d5664','#181b21'],teal:['#1f8c86','#093f40']};
 const BACKS={blue:'#2346b0',red:'#b8232f',green:'#17734a',black:'#26292e'};
 const store={get(k,d){try{const v=JSON.parse(localStorage.getItem('kos_'+k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem('kos_'+k,JSON.stringify(v))}catch(e){}}};
-let opt=Object.assign({draw:1,felt:'green',back:'blue',auto:true,name:'Алиса'},store.get('opt',{}));
+let opt=Object.assign({draw:1,felt:'green',back:'blue',auto:true,name:'Алиса',deck:'draw',url:'',idx:true,backImg:''},store.get('opt',{}));
 let stats=Object.assign({played:0,won:0,streak:0,bestStreak:0,bestTime:0,bestScore:0},store.get('stats',{}));
 let S=null,hist=[],L={},G=null,P=null,busy=false;
 const els=[],pos={};
@@ -366,9 +395,45 @@ function build(){
   for(let id=0;id<52;id++){
     const e=document.createElement('div'),r=rank(id),s=SU[suit(id)];
     e.className='card'+(red(id)?' red':'');e.dataset.id=id;
-    e.innerHTML=`<div class="face"><b class="tl">${RK[r]}</b><i class="tr">${s}</i>${r>10?`<div class="art">${art(r,red(id),s)}</div>`:`<span class="pip">${s}</span>`}</div><div class="back"></div>`;
+    e.innerHTML=`<div class="face"></div><div class="back"></div>`;
     board.append(e);els[id]=e;
   }
+  applyDeck();
+}
+
+/* ---------- decks ---------- */
+const RN=['','ace','2','3','4','5','6','7','8','9','10','jack','queen','king'],SN=['spades','hearts','diamonds','clubs'],SL='SHDC';
+const okUrl=u=>/^https?:\/\/[^\s"'<>()\\]+$/i.test(u);
+function cardUrl(id,tpl){
+  const r=rank(id),su=suit(id);
+  if(tpl==='classic')return `decks/classic/${RN[r]}_of_${SN[su]}.webp`;
+  return tpl.replace(/\{r0\}/g,r===10?'0':RK[r]).replace(/\{r\}/g,RK[r]).replace(/\{rank\}/g,RN[r]).replace(/\{n\}/g,r)
+    .replace(/\{s1\}/g,SL[su].toLowerCase()).replace(/\{s\}/g,SL[su]).replace(/\{suit\}/g,SN[su]);
+}
+const deckTpl=()=>opt.deck==='classic'?'classic':opt.deck==='url'&&okUrl(opt.url)?opt.url:'';
+function drawnFace(id){const r=rank(id),s=SU[suit(id)];return `<b class="tl">${RK[r]}</b><i class="tr">${s}</i>${r>10?`<div class="art">${art(r,red(id),s)}</div>`:`<span class="pip">${s}</span>`}`}
+let deckWarned=false;
+function applyDeck(){
+  const tpl=deckTpl();deckWarned=false;
+  els.forEach((e,id)=>{
+    const f=e.querySelector('.face');
+    if(!tpl){f.innerHTML=drawnFace(id);return}
+    f.innerHTML='';const im=new Image();im.className='ci';im.alt='';im.draggable=false;im.decoding='async';
+    im.onerror=()=>{f.innerHTML=drawnFace(id);if(!deckWarned){deckWarned=true;toast('Часть карт не загрузилась — показаны рисованные')}};
+    im.src=cardUrl(id,tpl);f.append(im);
+    if(opt.idx){const b=document.createElement('b');b.className='ix';b.textContent=RK[rank(id)];const i=document.createElement('i');i.textContent=SU[suit(id)];b.append(i);f.append(b)}
+  });
+}
+function preview(){
+  const p=$('#sPrev'),tpl=deckTpl();p.innerHTML='';
+  if(!tpl){p.classList.add('hide');return}
+  p.classList.remove('hide');
+  [0,25,37,48].forEach(id=>{const im=new Image();im.alt=RK[rank(id)]+SU[suit(id)];im.onerror=()=>{p.innerHTML='';const sp=document.createElement('span');sp.textContent='Не удалось загрузить картинки по этой ссылке. Проверьте метки и адрес.';p.append(sp)};im.src=cardUrl(id,tpl);p.append(im)});
+}
+function backImg(){
+  const v=opt.backImg,root=document.documentElement;
+  if(v&&(v.startsWith('data:image/')||okUrl(v))){root.style.setProperty('--backimg',`url("${v}")`);root.classList.add('bimg')}
+  else{root.classList.remove('bimg');root.style.removeProperty('--backimg')}
 }
 
 /* ---------- input ---------- */
@@ -499,8 +564,11 @@ function cascade(done){
     const c=document.createElement('canvas');c.width=Math.ceil(cw*dpr);c.height=Math.ceil(ch*dpr);
     const q=c.getContext('2d');q.scale(dpr,dpr);q.fillStyle='#fbf8f1';q.strokeStyle='rgba(0,0,0,.35)';q.lineWidth=1;
     q.beginPath();q.roundRect(.5,.5,cw-1,ch-1,cw*.1);q.fill();q.stroke();
+    const ci=els[id].querySelector('.ci');
+    if(ci&&ci.complete&&ci.naturalWidth){q.save();q.clip();try{q.drawImage(ci,0,0,cw,ch)}catch(_){}q.restore();return c}
     q.fillStyle=red(id)?'#c3262e':'#1b1b1f';q.textBaseline='top';
-    q.font=`700 ${cw*.34}px Fraunces, Georgia, serif`;q.fillText(RK[rank(id)]+SU[suit(id)],cw*.07,cw*.06);
+    q.font=`600 ${cw*.36}px Inter, system-ui, sans-serif`;q.fillText(RK[rank(id)],cw*.08,cw*.07);
+    q.textAlign='right';q.font=`${cw*.3}px sans-serif`;q.fillText(SU[suit(id)],cw*.92,cw*.07);
     q.textAlign='center';q.textBaseline='alphabetic';q.font=`${cw*.6}px sans-serif`;q.fillText(SU[suit(id)],cw/2,ch*.88);
     return c;
   };
@@ -558,6 +626,9 @@ function settings(){
   $('#sFelt').innerHTML=Object.keys(FELTS).map(k=>`<button data-k="${k}" class="${k===opt.felt?'on':''}" style="background:${FELTS[k][0]}" aria-label="Стол ${k}"></button>`).join('');
   $('#sBack').innerHTML=Object.keys(BACKS).map(k=>`<button data-k="${k}" class="${k===opt.back?'on':''}" style="background:${BACKS[k]}" aria-label="Рубашка ${k}"></button>`).join('');
   $('#sAuto').checked=opt.auto;$('#sName').value=opt.name||'';
+  document.querySelectorAll('#sDeck button').forEach(b=>b.classList.toggle('on',b.dataset.v===opt.deck));
+  $('#sUrlBox').classList.toggle('hide',opt.deck!=='url');$('#sUrl').value=opt.url||'';$('#sIdx').checked=opt.idx;
+  $('#sBackUrl').value=opt.backImg&&!opt.backImg.startsWith('data:')?opt.backImg:'';preview();
   const pct=stats.played?Math.round(stats.won/stats.played*100):0;
   $('#sStats').innerHTML=[['Сыграно',stats.played],['Победы',stats.won],['Процент',pct+'%'],['Серия',stats.streak],['Лучшая серия',stats.bestStreak],['Лучшее время',stats.bestTime?fmt(stats.bestTime):'—']].map(([a,b])=>`<div><b>${b}</b>${a}</div>`).join('');
 }
@@ -565,10 +636,23 @@ const saveOpt=()=>store.set('opt',opt),saveStats=()=>store.set('stats',stats);
 $('#sDraw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;opt.draw=+b.dataset.v;saveOpt();settings();
   if(!S.started){S.draw=opt.draw;render();save()}else toast('Сдача изменится в новой игре')});
 $('#sFelt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;opt.felt=b.dataset.k;saveOpt();theme();settings()});
-$('#sBack').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;opt.back=b.dataset.k;saveOpt();theme();settings()});
+$('#sBack').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;opt.back=b.dataset.k;opt.backImg='';saveOpt();theme();backImg();settings()});
 $('#sAuto').addEventListener('change',e=>{opt.auto=e.target.checked;saveOpt();if(opt.auto&&S.started&&!S.won){autoSafe();after()}});
 $('#sReset').addEventListener('click',()=>{stats={played:S.started?1:0,won:0,streak:0,bestStreak:0,bestTime:0,bestScore:0};saveStats();settings();toast('Статистика сброшена')});
 $('#sName').addEventListener('input',e=>{opt.name=e.target.value;saveOpt()});
+$('#sDeck').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;opt.deck=b.dataset.v;saveOpt();applyDeck();settings();if(opt.deck==='url'&&!okUrl(opt.url))$('#sUrl').focus()});
+const setUrl=u=>{u=u.trim();if(!okUrl(u))return toast('Нужна ссылка, начинающаяся с https://');opt.url=u;opt.deck='url';saveOpt();applyDeck();settings()};
+$('#sUrlGo').onclick=()=>setUrl($('#sUrl').value);
+$('#sUrl').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();setUrl(e.target.value)}});
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{$('#sUrl').value=c.dataset.u;setUrl(c.dataset.u)});
+$('#sIdx').addEventListener('change',e=>{opt.idx=e.target.checked;saveOpt();applyDeck()});
+$('#sBackGo').onclick=()=>{const u=$('#sBackUrl').value.trim();if(!okUrl(u))return toast('Нужна ссылка, начинающаяся с https://');
+  const t=new Image();t.onload=()=>{opt.backImg=u;saveOpt();backImg();toast('Рубашка поставлена')};t.onerror=()=>toast('Картинка по ссылке не загрузилась');t.src=u};
+$('#sBackFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),t=new Image();
+  t.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,320/Math.max(t.width,t.height));c.width=Math.round(t.width*k);c.height=Math.round(t.height*k);
+    c.getContext('2d').drawImage(t,0,0,c.width,c.height);URL.revokeObjectURL(u);opt.backImg=c.toDataURL('image/jpeg',.82);saveOpt();backImg();settings();toast('Рубашка поставлена');e.target.value=''};
+  t.onerror=()=>{URL.revokeObjectURL(u);toast('Не получилось открыть фото')};t.src=u});
+$('#sBackClr').onclick=()=>{opt.backImg='';saveOpt();backImg();settings()};
 $('#lNew').onclick=()=>{closeAll();deal()};
 $('#lSame').onclick=()=>{closeAll();const s=S.seed;deal(s)};
 $('#lUndo').onclick=()=>{closeAll();undo()};
@@ -595,7 +679,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&S)save()})
 const ro=new ResizeObserver(()=>{if(S&&!P)render()});ro.observe(board);
 
 function start(d){
-  build();theme();
+  build();theme();backImg();
   const g=d&&d.S?d:store.get('game',null);
   if(g&&g.S&&Array.isArray(g.S.tab)&&g.S.tab.length===7){S=g.S;hist=Array.isArray(g.hist)?g.hist:[];render();if(S.won)els.forEach(e=>e.style.visibility='')}
   else deal();
