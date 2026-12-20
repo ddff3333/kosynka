@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0e5a3c">
 <title>Пасьянс Косынка</title>
-<meta name="claude:search" content="Карточная игра пасьянс «Косынка» (Klondike) для iPhone и браузера. Перетаскивайте или нажимайте карты, чтобы собрать масти в дома от туза до короля. Зелёное сукно, отмена ходов, подсказки, автосбор, сдача по 1 или 3 карты, статистика побед, выбор цвета стола и рубашки, классическая колода или свои карты по ссылке из интернета. После победы карты прыгают и превращаются в бабочек, а игрока поздравляют по имени.">
+<meta name="claude:search" content="Карточная игра пасьянс «Косынка» (Klondike) для iPhone и браузера. Перетаскивайте или нажимайте карты, чтобы собрать масти в дома от туза до короля. Зелёное сукно, отмена ходов, подсказки, автосбор, сдача по 1 или 3 карты, статистика побед, выбор цвета стола и рубашки, классическая колода, поиск картинок для карт и рубашки прямо в игре или свои карты по ссылке. После победы карты прыгают и превращаются в бабочек, а игрока поздравляют по имени.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -54,15 +54,30 @@ nav{display:flex;justify-content:center;gap:clamp(24px,10vw,56px);padding:8px 16
 .ix{position:absolute;left:0;top:0;background:#fff;padding:3% 6% 4% 7%;border-bottom-right-radius:calc(var(--cw)*.12);font:600 calc(var(--cw)*.3)/1 Inter,system-ui,sans-serif;letter-spacing:-.05em;white-space:nowrap;box-shadow:1px 1px 2px rgba(0,0,0,.12)}
 .ix i{font-style:normal;font-weight:500;margin-left:1px}
 html.bimg .back{background:var(--backimg) center/cover no-repeat,var(--backc)}
-.prev{display:flex;gap:8px;margin:10px 0 4px;min-height:70px;align-items:center}
+.prev{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px;min-height:70px;align-items:center}
 .prev img{width:50px;height:70px;border-radius:5px;box-shadow:0 1px 4px rgba(0,0,0,.25);background:#fff;object-fit:fill}
 .prev span{font-size:14px;color:#a33}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .chip{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid #d6cfbf;background:#fff;font:500 14px Inter,system-ui,sans-serif;color:var(--blk);cursor:pointer}
+.deckchip{display:inline-flex;align-items:center;gap:8px;padding:4px 14px 4px 4px;min-height:52px;border-radius:12px}
+.deckchip img{width:30px;height:44px;border-radius:4px;object-fit:cover;background:#eee}
+.deckchip.on{border-color:var(--felt);box-shadow:0 0 0 2px var(--felt)}
 .seg.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .hide{display:none!important}
 .filebtn{position:relative;overflow:hidden;display:grid;place-items:center}
 .filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.search{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #d6cfbf;border-radius:14px;padding:0 12px;min-height:48px;margin:6px 0 4px}
+.search svg{width:20px;height:20px;fill:none;stroke:#777;stroke-width:2;stroke-linecap:round;flex:none}
+.search input{flex:1;border:0;outline:0;background:none;font:16px Inter,system-ui,sans-serif;color:var(--blk);min-height:46px}
+.search:focus-within{border-color:var(--felt);box-shadow:0 0 0 2px rgba(20,90,40,.2)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.grid button{aspect-ratio:2/3;border:0;padding:0;border-radius:10px;overflow:hidden;background:#e9e3d4;cursor:pointer;position:relative}
+.grid img{width:100%;height:100%;object-fit:cover;display:block}
+.grid button.on{outline:3px solid var(--felt);outline-offset:2px}
+.grid button.on::after{content:"✓";position:absolute;right:6px;top:6px;width:24px;height:24px;border-radius:50%;background:var(--felt);color:#fff;font:700 14px/24px Inter,sans-serif;text-align:center}
+details{margin-top:14px}summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;color:#444}
+#sWhere{margin:8px 0 4px}
+.art.pic{border:2px solid #e0b13a;border-radius:7%;overflow:hidden;background:#eee}.art.pic img{width:100%;height:100%;object-fit:cover;display:block}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
 .back{border:calc(var(--cw)*.06) solid var(--paper);background:repeating-linear-gradient(45deg,rgba(255,255,255,.18) 0 1.5px,transparent 1.5px 6px),repeating-linear-gradient(-45deg,rgba(255,255,255,.18) 0 1.5px,transparent 1.5px 6px),var(--backc)}
 .tl{position:absolute;left:8%;top:3%;font:600 calc(var(--cw)*.36)/1 Inter,system-ui,sans-serif;letter-spacing:-.06em;white-space:nowrap}
@@ -180,11 +195,19 @@ html.bimg .back{background:var(--backimg) center/cover no-repeat,var(--backc)}
   <h3>Цвет стола</h3>
   <div class="sw" id="sFelt"></div>
   <h3>Колода</h3>
-  <div class="seg three" id="sDeck"><button data-v="draw">Рисованная</button><button data-v="classic">Классика</button><button data-v="url">По ссылке</button></div>
+  <div class="seg three" id="sDeck"><button data-v="draw">Рисованная</button><button data-v="classic">Классика</button><button data-v="url">Поиск</button></div>
   <div id="sUrlBox" class="hide">
-    <p class="note">Вставьте ссылку на картинки карт. Вместо значения и масти пишите метки: <b>{r}</b> — A, 2…10, J, Q, K; <b>{r0}</b> — то же, но 10 = 0; <b>{rank}</b> — ace, 2…10, jack, queen, king; <b>{n}</b> — 1…13; <b>{s}</b> — S, H, D, C; <b>{s1}</b> — s, h, d, c; <b>{suit}</b> — spades, hearts, diamonds, clubs.</p>
-    <div class="chips"><button class="chip" data-u="https://deckofcardsapi.com/static/img/{r0}{s}.png">Deck of Cards</button><button class="chip" data-u="https://raw.githubusercontent.com/hayeah/playing-cards-assets/master/png/{rank}_of_{suit}.png">Vector Cards</button></div>
+    <form class="search" id="sForm"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="sQ" type="search" enterkeyhint="search" autocomplete="off" placeholder="Например: атласная, английская, Bicycle, котики" aria-label="Поиск колоды или картинок"></form>
+    <div class="chips" id="sCat"></div>
+    <div class="seg three" id="sWhere"><button data-v="all">Всё</button><button data-v="back">Рубашка</button><button data-v="face">Фигуры</button></div>
+    <p class="note" id="sStat">Напишите название колоды (английская, французская, атласная…) или тему для картинок — всё ставится сразу, как нажмёте.</p>
+    <div class="grid" id="sRes"></div>
+    <button class="btn pri hide" id="sMake" style="width:100%;margin-top:10px">Разные картинки на все фигуры</button>
+    <p class="note hide" id="sCred" style="font-size:13px;margin-top:8px"></p>
+    <details><summary>Своя ссылка на колоду</summary>
+    <p class="note">Вместо значения и масти пишите метки: <b>{r}</b> — A, 2…10, J, Q, K; <b>{r0}</b> — то же, но 10 = 0; <b>{rank}</b> — ace, 2…10, jack, queen, king; <b>{n}</b> — 1…13; <b>{s}</b> — S, H, D, C; <b>{s1}</b> — s, h, d, c; <b>{suit}</b> — spades, hearts, diamonds, clubs.</p>
     <div class="row2"><input class="txt" id="sUrl" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://…/{r}{s}.png"><button class="btn pri" id="sUrlGo" style="padding:0 16px">Применить</button></div>
+    </details>
   </div>
   <div class="prev" id="sPrev"></div>
   <label class="row" for="sIdx">Крупные значки в углу карт-картинок<input type="checkbox" class="tog" id="sIdx"></label>
@@ -215,7 +238,7 @@ const suit=id=>Math.floor(id/13), rank=id=>id%13+1, red=id=>suit(id)===1||suit(i
 const FELTS={green:['#2f8f43','#0e4a22'],blue:['#2c72ad','#0d3259'],wine:['#932f45','#3d0f1a'],slate:['#4d5664','#181b21'],teal:['#1f8c86','#093f40']};
 const BACKS={blue:'#2346b0',red:'#b8232f',green:'#17734a',black:'#26292e'};
 const store={get(k,d){try{const v=JSON.parse(localStorage.getItem('kos_'+k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem('kos_'+k,JSON.stringify(v))}catch(e){}}};
-let opt=Object.assign({draw:1,felt:'green',back:'blue',auto:true,name:'Алиса',deck:'draw',url:'',idx:true,backImg:''},store.get('opt',{}));
+let opt=Object.assign({draw:1,felt:'green',back:'blue',auto:true,name:'Алиса',deck:'draw',url:'',idx:true,backImg:'',art:[],where:'all'},store.get('opt',{}));
 let stats=Object.assign({played:0,won:0,streak:0,bestStreak:0,bestTime:0,bestScore:0},store.get('stats',{}));
 let S=null,hist=[],L={},G=null,P=null,busy=false;
 const els=[],pos={};
@@ -407,17 +430,28 @@ const okUrl=u=>/^https?:\/\/[^\s"'<>()\\]+$/i.test(u);
 function cardUrl(id,tpl){
   const r=rank(id),su=suit(id);
   if(tpl==='classic')return `decks/classic/${RN[r]}_of_${SN[su]}.webp`;
+  if(tpl.startsWith('cat:')){const d=catDeck(tpl.slice(4)),f=d&&d.f[r+'_'+su];return f?'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f.replace(/^File:/,''))+'?width=250':''}
   return tpl.replace(/\{r0\}/g,r===10?'0':RK[r]).replace(/\{r\}/g,RK[r]).replace(/\{rank\}/g,RN[r]).replace(/\{n\}/g,r)
     .replace(/\{s1\}/g,SL[su].toLowerCase()).replace(/\{s\}/g,SL[su]).replace(/\{suit\}/g,SN[su]);
 }
-const deckTpl=()=>opt.deck==='classic'?'classic':opt.deck==='url'&&okUrl(opt.url)?opt.url:'';
+let CATALOG=[];const catDeck=id=>CATALOG.find(d=>d.id===id);
+const deckTpl=()=>opt.deck==='classic'?'classic':opt.deck==='cat'&&catDeck(opt.cat)?'cat:'+opt.cat:opt.deck==='url'&&okUrl(opt.url)?opt.url:'';
+fetch('decks/catalog.json').then(r=>r.ok?r.json():[]).then(d=>{if(Array.isArray(d)){CATALOG=d.filter(x=>x&&x.id&&x.f);if(opt.deck==='cat'&&els.length)applyDeck();if($('#shSet').classList.contains('on'))renderCat()}}).catch(()=>{});
 function drawnFace(id){const r=rank(id),s=SU[suit(id)];return `<b class="tl">${RK[r]}</b><i class="tr">${s}</i>${r>10?`<div class="art">${art(r,red(id),s)}</div>`:`<span class="pip">${s}</span>`}`}
+function addArt(f,id){
+  const a=Array.isArray(opt.art)?opt.art.filter(okUrl):[],r=rank(id);
+  if(r<11||!a.length)return;
+  const box=f.querySelector('.art');if(!box)return;
+  const im=new Image();im.alt='';im.draggable=false;im.decoding='async';
+  im.onerror=()=>{box.className='art';box.innerHTML=art(r,red(id),SU[suit(id)])};
+  im.src=a[(suit(id)*3+r-11)%a.length];box.className='art pic';box.innerHTML='';box.append(im);
+}
 let deckWarned=false;
 function applyDeck(){
   const tpl=deckTpl();deckWarned=false;
   els.forEach((e,id)=>{
     const f=e.querySelector('.face');
-    if(!tpl){f.innerHTML=drawnFace(id);return}
+    if(!tpl){f.innerHTML=drawnFace(id);addArt(f,id);return}
     f.innerHTML='';const im=new Image();im.className='ci';im.alt='';im.draggable=false;im.decoding='async';
     im.onerror=()=>{f.innerHTML=drawnFace(id);if(!deckWarned){deckWarned=true;toast('Часть карт не загрузилась — показаны рисованные')}};
     im.src=cardUrl(id,tpl);f.append(im);
@@ -428,6 +462,8 @@ function preview(){
   const p=$('#sPrev'),tpl=deckTpl();p.innerHTML='';
   if(!tpl){p.classList.add('hide');return}
   p.classList.remove('hide');
+  const cd=opt.deck==='cat'&&catDeck(opt.cat);
+  if(cd){const n=document.createElement('p');n.className='note';n.style.cssText='width:100%;font-size:13px;margin:0';n.append(`«${cd.ru}» — из Wikimedia Commons, `);const l=document.createElement('a');l.href='https://commons.wikimedia.org/wiki/Category:'+encodeURIComponent(cd.src.replace(/ /g,'_'));l.target='_blank';l.rel='noopener';l.textContent='авторы и лицензии';n.append(l);setTimeout(()=>p.append(n),0)}
   [0,25,37,48].forEach(id=>{const im=new Image();im.alt=RK[rank(id)]+SU[suit(id)];im.onerror=()=>{p.innerHTML='';const sp=document.createElement('span');sp.textContent='Не удалось загрузить картинки по этой ссылке. Проверьте метки и адрес.';p.append(sp)};im.src=cardUrl(id,tpl);p.append(im)});
 }
 function backImg(){
@@ -626,8 +662,8 @@ function settings(){
   $('#sFelt').innerHTML=Object.keys(FELTS).map(k=>`<button data-k="${k}" class="${k===opt.felt?'on':''}" style="background:${FELTS[k][0]}" aria-label="Стол ${k}"></button>`).join('');
   $('#sBack').innerHTML=Object.keys(BACKS).map(k=>`<button data-k="${k}" class="${k===opt.back?'on':''}" style="background:${BACKS[k]}" aria-label="Рубашка ${k}"></button>`).join('');
   $('#sAuto').checked=opt.auto;$('#sName').value=opt.name||'';
-  document.querySelectorAll('#sDeck button').forEach(b=>b.classList.toggle('on',b.dataset.v===opt.deck));
-  $('#sUrlBox').classList.toggle('hide',opt.deck!=='url');$('#sUrl').value=opt.url||'';$('#sIdx').checked=opt.idx;
+  const tab=opt.deck==='cat'?'url':opt.deck;document.querySelectorAll('#sDeck button').forEach(b=>b.classList.toggle('on',b.dataset.v===tab));
+  $('#sUrlBox').classList.toggle('hide',tab!=='url');document.querySelectorAll('#sWhere button').forEach(b=>b.classList.toggle('on',b.dataset.v===opt.where));renderCat();$('#sUrl').value=opt.url||'';$('#sIdx').checked=opt.idx;
   $('#sBackUrl').value=opt.backImg&&!opt.backImg.startsWith('data:')?opt.backImg:'';preview();
   const pct=stats.played?Math.round(stats.won/stats.played*100):0;
   $('#sStats').innerHTML=[['Сыграно',stats.played],['Победы',stats.won],['Процент',pct+'%'],['Серия',stats.streak],['Лучшая серия',stats.bestStreak],['Лучшее время',stats.bestTime?fmt(stats.bestTime):'—']].map(([a,b])=>`<div><b>${b}</b>${a}</div>`).join('');
@@ -640,11 +676,125 @@ $('#sBack').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 $('#sAuto').addEventListener('change',e=>{opt.auto=e.target.checked;saveOpt();if(opt.auto&&S.started&&!S.won){autoSafe();after()}});
 $('#sReset').addEventListener('click',()=>{stats={played:S.started?1:0,won:0,streak:0,bestStreak:0,bestTime:0,bestScore:0};saveStats();settings();toast('Статистика сброшена')});
 $('#sName').addEventListener('input',e=>{opt.name=e.target.value;saveOpt()});
-$('#sDeck').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;opt.deck=b.dataset.v;saveOpt();applyDeck();settings();if(opt.deck==='url'&&!okUrl(opt.url))$('#sUrl').focus()});
-const setUrl=u=>{u=u.trim();if(!okUrl(u))return toast('Нужна ссылка, начинающаяся с https://');opt.url=u;opt.deck='url';saveOpt();applyDeck();settings()};
+$('#sDeck').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;opt.deck=b.dataset.v;if(b.dataset.v!=='url')opt.art=[];saveOpt();applyDeck();settings();if(opt.deck==='url')setTimeout(()=>$('#sQ').focus(),50)});
+const setUrl=u=>{u=u.trim();if(!okUrl(u))return toast('Нужна ссылка, начинающаяся с https://');opt.url=u;opt.deck='url';opt.art=[];saveOpt();applyDeck();settings();toast('Колода поставлена')};
 $('#sUrlGo').onclick=()=>setUrl($('#sUrl').value);
 $('#sUrl').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();setUrl(e.target.value)}});
-document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{$('#sUrl').value=c.dataset.u;setUrl(c.dataset.u)});
+
+/* ---------- deck search ---------- */
+const CAT=[
+  {n:'Классика',t:'классика классическая обычная обычные стандарт настоящая настоящие реальные старинная classic standard real french',d:'classic'},
+  {n:'Рисованная',t:'рисованная рисованные мультяшная простая нарисованные drawn cartoon simple',d:'draw'},
+  {n:'Vector Cards',t:'вектор векторная классика онлайн интернет vector',u:'https://raw.githubusercontent.com/hayeah/playing-cards-assets/master/png/{rank}_of_{suit}.png'},
+  {n:'Deck of Cards',t:'deck cards фото онлайн интернет api',u:'https://deckofcardsapi.com/static/img/{r0}{s}.png'}];
+const RU={кот:'cat',коты:'cats',котик:'cat',котики:'cats',кошка:'cat',кошки:'cats',котята:'kittens',котенок:'kitten',собака:'dog',собаки:'dogs',собачки:'dogs',щенки:'puppies',щенок:'puppy',
+космос:'space',звезды:'stars',звезда:'star',планеты:'planets',планета:'planet',галактика:'galaxy',луна:'moon',солнце:'sun',цветы:'flowers',цветок:'flower',розы:'roses',роза:'rose',тюльпаны:'tulips',
+море:'sea',океан:'ocean',пляж:'beach',горы:'mountains',лес:'forest',природа:'nature',закат:'sunset',рассвет:'sunrise',небо:'sky',облака:'clouds',радуга:'rainbow',аниме:'anime',манга:'manga',
+машины:'cars',машина:'car',мотоциклы:'motorcycle',самолеты:'airplane',поезда:'train',единороги:'unicorn',единорог:'unicorn',драконы:'dragon',дракон:'dragon',бабочки:'butterflies',бабочка:'butterfly',
+птицы:'birds',птица:'bird',попугаи:'parrot',лошади:'horses',лошадь:'horse',панды:'panda',панда:'panda',лисы:'fox',лиса:'fox',лисички:'fox',совы:'owl',сова:'owl',волки:'wolf',волк:'wolf',
+медведи:'bear',медведь:'bear',тигры:'tiger',тигр:'tiger',львы:'lion',лев:'lion',слоны:'elephant',обезьяны:'monkey',кролики:'rabbit',зайцы:'hare',хомяки:'hamster',ежики:'hedgehog',ежи:'hedgehog',
+рыбы:'fish',дельфины:'dolphin',киты:'whale',динозавры:'dinosaur',животные:'animals',зима:'winter',лето:'summer',осень:'autumn',весна:'spring',снег:'snow',рождество:'christmas',
+новогодние:'christmas',новогодняя:'christmas',новый:'new year',елка:'christmas tree',хэллоуин:'halloween',город:'city',париж:'paris',москва:'moscow',еда:'food',торт:'cake',сладости:'sweets',
+фрукты:'fruit',искусство:'art',картины:'painting',живопись:'painting',винтаж:'vintage',винтажные:'vintage',ретро:'retro',старинные:'antique',старые:'old',игральные:'playing cards',карты:'playing cards',
+колода:'playing cards',пасьянс:'solitaire',неон:'neon',узоры:'pattern',узор:'pattern',орнамент:'ornament',мрамор:'marble',золото:'gold',золотые:'gold',серебро:'silver',кристаллы:'crystal',
+розовый:'pink',розовые:'pink',голубой:'light blue',синий:'blue',синие:'blue',красный:'red',красные:'red',зеленый:'green',зеленые:'green',черный:'black',черные:'black',белый:'white',
+фиолетовый:'purple',желтый:'yellow',милые:'cute',милый:'cute',смешные:'funny',красивые:'beautiful',короли:'king',король:'king',королева:'queen',принцесса:'princess',рыцари:'knight',
+замок:'castle',пираты:'pirate',феи:'fairy',фея:'fairy',русалки:'mermaid',ангелы:'angel',сердечки:'hearts',сердца:'hearts',любовь:'love',спорт:'sport',футбол:'football',музыка:'music',
+гитара:'guitar',кофе:'coffee',книги:'books',япония:'japan',сакура:'sakura',китай:'china',египет:'egypt',акварель:'watercolor',графика:'illustration',иллюстрация:'illustration',портрет:'portrait',портреты:'portrait'};
+function understand(q){
+  const words=q.toLowerCase().replace(/ё/g,'е').split(/[^a-zа-я0-9-]+/i).filter(Boolean);
+  const en=[];
+  for(const w of words){
+    if(/^[a-z0-9-]+$/.test(w)){en.push(w);continue}
+    let t=RU[w];
+    if(!t)for(const cut of[1,2,3]){const st=w.slice(0,-cut);if(st.length<3)break;const k=Object.keys(RU).find(k=>k.startsWith(st)&&k.length-st.length<=3);if(k){t=RU[k];break}}
+    if(t)en.push(t);
+  }
+  return [...new Set(en)].join(' ');
+}
+const where=()=>opt.where||'all';
+let lastRes=[],sCtl=null,sTimer=0;
+const BRANDS={bicycle:'Bicycle',байсикл:'Bicycle',велосипед:'Bicycle','tally-ho':'Tally-Ho',tally:'Tally-Ho',bee:'Bee',aviator:'Aviator',fournier:'Fournier',copag:'Copag',kem:'KEM',theory11:'theory11',maverick:'Maverick',hoyle:'Hoyle',piatnik:'Piatnik',modiano:'Modiano',ellusionist:'Ellusionist',phoenix:'Phoenix',jumbo:'Jumbo',uno:'UNO'};
+const norm=t=>String(t||'').toLowerCase().replace(/ё/g,'е');
+function decksFor(q){
+  const ws=norm(q).split(/[^a-zа-я0-9-]+/).filter(w=>w.length>1);
+  const all=CAT.concat(CATALOG.map(d=>({n:d.ru||d.n,t:norm([d.n,d.ru,d.t].join(' ')),id:d.id,src:d.src})));
+  if(!ws.length)return all;
+  return all.map(c=>{const tt=norm(c.t+' '+c.n).split(/\s+/);let sc=0;ws.forEach(w=>{if(tt.includes(w))sc+=3;else if(tt.some(t=>t.startsWith(w)||(w.length>3&&t.startsWith(w.slice(0,-1)))))sc+=2});return{...c,sc}}).filter(c=>c.sc>0).sort((a,b)=>b.sc-a.sc);
+}
+function applyCat(c,silent){
+  opt.art=[];
+  if(c.d){opt.deck=c.d}else if(c.id){opt.deck='cat';opt.cat=c.id}else if(c.u){opt.deck='url';opt.url=c.u}
+  saveOpt();applyDeck();settings();if(!silent)toast(`Колода «${c.n}» поставлена`);
+}
+function renderCat(){
+  const q=$('#sQ').value||'',box=$('#sCat');box.innerHTML='';
+  const brand=norm(q).split(/[^a-zа-я0-9-]+/).map(w=>BRANDS[w]).find(Boolean);
+  let list=decksFor(q);
+  if(brand&&!list.length)list=decksFor('english');
+  if(brand){const p=document.createElement('p');p.className='note';p.style.width='100%';
+    p.textContent=`Рисунки колод ${brand} защищены авторским правом, поэтому встроить их нельзя. Вот похожие по стилю настоящие колоды — нажмите, и колода встанет:`;box.append(p)}
+  const cur=opt.deck==='cat'?opt.cat:opt.deck==='url'?opt.url:opt.deck;
+  list.slice(0,12).forEach(c=>{const b=document.createElement('button');b.type='button';b.className='chip deckchip';
+    if((c.id||c.d||c.u)===cur)b.classList.add('on');
+    const k=c.id?catDeck(c.id):null,f=k&&k.f['13_1'];
+    if(f){const im=new Image();im.alt='';im.loading='lazy';im.src='https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f.replace(/^File:/,''))+'?width=120';b.append(im)}
+    const sp=document.createElement('span');sp.textContent=c.n;b.append(sp);b.onclick=()=>applyCat(c);box.append(b)});
+  return list;
+}
+const normUrl=u=>typeof u==='string'?u.replace(/\(/g,'%28').replace(/\)/g,'%29').replace(/'/g,'%27').replace(/ /g,'%20'):'';
+async function openverse(q,sig){
+  const r=await fetch('https://api.openverse.org/v1/images/?page_size=24&q='+encodeURIComponent(q),{signal:sig});
+  if(!r.ok)throw new Error('ov');const d=await r.json();
+  return (d.results||[]).map(x=>({th:normUrl(x.thumbnail||x.url),t:String(x.title||''),a:String(x.creator||''),l:String((x.license||'')+' '+(x.license_version||'')).trim().toUpperCase()})).filter(x=>okUrl(x.th));
+}
+async function commons(q,sig){
+  const u='https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=24&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=320&gsrsearch='+encodeURIComponent('filetype:bitmap '+q);
+  const r=await fetch(u,{signal:sig});if(!r.ok)throw new Error('wc');const d=await r.json();
+  const txt=h=>new DOMParser().parseFromString(String(h||''),'text/html').body.textContent.trim();
+  return Object.values(d.query?.pages||{}).sort((a,b)=>(a.index||0)-(b.index||0)).map(p=>{const ii=(p.imageinfo||[])[0]||{},m=ii.extmetadata||{};
+    return{th:normUrl(ii.thumburl),t:String(p.title||'').replace(/^File:|\.\w+$/g,''),a:txt(m.Artist&&m.Artist.value),l:String(m.LicenseShortName&&m.LicenseShortName.value||'')}}).filter(x=>okUrl(x.th));
+}
+async function search(){
+  const q=$('#sQ').value.trim();renderCat();
+  if(q.length<2){$('#sRes').innerHTML='';$('#sMake').classList.add('hide');$('#sCred').classList.add('hide');$('#sStat').textContent='Напишите название колоды (английская, французская, атласная…) или тему для картинок.';return}
+  if(sCtl)sCtl.abort();sCtl=new AbortController();const sig=sCtl.signal;
+  const en=understand(q);
+  $('#sStat').textContent=en&&en!==q.toLowerCase()?`Ищу: «${en}»…`:'Ищу…';
+  let res=[],fails=0;
+  try{if(en)res=await openverse(en,sig)}catch(e){if(e.name==='AbortError')return;fails++}
+  if(res.length<9){try{const more=await commons(en||q,sig);const seen=new Set(res.map(x=>x.th));res=res.concat(more.filter(x=>!seen.has(x.th)))}catch(e){if(e.name==='AbortError')return;fails++}}
+  if(sig.aborted)return;
+  lastRes=res.slice(0,24);showRes(q,en);
+  if(!lastRes.length&&fails)$('#sStat').textContent='Поиск картинок сейчас перегружен или нет интернета — попробуйте через минуту. Готовые колоды выше работают.';
+}
+function showRes(q,en){
+  const g=$('#sRes');g.innerHTML='';
+  if(!lastRes.length){$('#sStat').textContent=navigator.onLine===false?'Нет интернета — поиск не работает.':`По запросу «${q}» ничего не нашлось. Попробуйте другое слово.`;$('#sMake').classList.add('hide');$('#sCred').classList.add('hide');return}
+  $('#sStat').textContent=`Нашлось ${lastRes.length} — нажмите на картинку, и она сразу встанет${en&&en!==q.toLowerCase()?` (искал как «${en}»)`:''}.`;
+  lastRes.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',x.t||'Картинка '+(i+1));
+    if(opt.backImg===x.th||(opt.art||[]).includes(x.th))b.classList.add('on');
+    const im=new Image();im.alt='';im.loading='lazy';im.src=x.th;im.onerror=()=>b.remove();b.append(im);b.onclick=()=>pickImg(x,b);g.append(b)});
+  $('#sMake').classList.toggle('hide',lastRes.length<3);
+  const c=$('#sCred');c.classList.remove('hide');c.textContent='Картинки из Openverse и Wikimedia Commons, у каждой своя лицензия Creative Commons.';
+}
+function pickImg(x,b){
+  const w=where();
+  if(w!=='face'){opt.backImg=x.th;backImg()}
+  if(w!=='back'){opt.art=[x.th];if(opt.deck!=='url'||deckTpl()){opt.deck='url';opt.url=''}applyDeck()}
+  saveOpt();document.querySelectorAll('#sRes button').forEach(e=>e.classList.remove('on'));b.classList.add('on');
+  toast(w==='back'?'Рубашка поставлена':w==='face'?'Картинка на фигурах':'Колода поставлена');
+  const cr=$('#sCred');cr.textContent=`Выбрано: ${x.t||'картинка'}${x.a?' — автор: '+x.a:''}${x.l?' ('+x.l+')':''}. Источник: Openverse / Wikimedia Commons.`;
+}
+$('#sMake').onclick=()=>{
+  if(lastRes.length<3)return;
+  opt.art=lastRes.slice(0,12).map(x=>x.th);if(where()!=='face'){opt.backImg=(lastRes[12]||lastRes[0]).th;backImg()}
+  opt.deck='url';opt.url='';saveOpt();applyDeck();
+  document.querySelectorAll('#sRes button').forEach((e,i)=>e.classList.toggle('on',i<12));toast('Колода из разных картинок готова');
+};
+$('#sForm').addEventListener('submit',e=>{e.preventDefault();clearTimeout(sTimer);$('#sQ').blur();const q=$('#sQ').value.trim();const l=q?decksFor(q):[];if(l.length&&l[0].sc>=3)applyCat(l[0]);search()});
+$('#sQ').addEventListener('input',()=>{renderCat();clearTimeout(sTimer);sTimer=setTimeout(search,800)});
+$('#sWhere').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;opt.where=b.dataset.v;saveOpt();document.querySelectorAll('#sWhere button').forEach(x=>x.classList.toggle('on',x===b))});
 $('#sIdx').addEventListener('change',e=>{opt.idx=e.target.checked;saveOpt();applyDeck()});
 $('#sBackGo').onclick=()=>{const u=$('#sBackUrl').value.trim();if(!okUrl(u))return toast('Нужна ссылка, начинающаяся с https://');
   const t=new Image();t.onload=()=>{opt.backImg=u;saveOpt();backImg();toast('Рубашка поставлена')};t.onerror=()=>toast('Картинка по ссылке не загрузилась');t.src=u};
